@@ -119,40 +119,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Rwanda HQ */}
-      <section className="section-sm rwanda-section">
-        <div className="container rwanda-inner">
-          <div>
-            <p className="section-label">Operational Hub</p>
-            <h3>Headquartered in Rwanda</h3>
-            <p>
-              Masarat Talent Limited is registered with the Rwanda Development Board and operates
-              an active corporate account with I&M Bank Rwanda (SWIFT: IMRWRWRWXXX). Rwanda's
-              stable regulatory environment, strong fintech infrastructure, and African Union
-              integration make it the ideal operational hub for a pan-African remote employment platform.
-            </p>
-            <p style={{ marginTop: '12px' }}>
-              We are proud members of the <strong>UNDP Rwanda</strong> cohort of TEF entrepreneurs
-              launching August 2026.
-            </p>
-          </div>
-          <div className="rwanda-stats">
-            <div className="rwanda-stat">
-              <span>REG-2026-757135</span>
-              <small>RDB Registration</small>
-            </div>
-            <div className="rwanda-stat">
-              <span>156063202</span>
-              <small>Tax ID (TIN)</small>
-            </div>
-            <div className="rwanda-stat">
-              <span>I&M Bank</span>
-              <small>Banking Partner</small>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <div className="about-cta">
         <div className="container about-cta__inner">
