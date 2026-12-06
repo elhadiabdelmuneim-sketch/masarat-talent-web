@@ -1,5 +1,6 @@
-import logoSvg from '../assets/logo.svg'
 import { Link } from 'react-router-dom'
+import lockup from '../assets/logo-lockup.svg'
+import { site } from '../site'
 import './Footer.css'
 
 export default function Footer() {
@@ -7,38 +8,35 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <div className="footer__logo">
-            <img src={logoSvg} alt="Masarat Talent Logo" style={{height: '70px'}} />
-                        </div>
-          <p className="footer__tagline italic">
-            "Africa doesn't have a talent problem.<br />It has an access problem."
+          <img src={lockup} alt="Masarat Talent" width="157" height="40" />
+          <p>
+            An AI-powered cross-border recruitment and talent mobility platform.
+            Job seekers never pay.
           </p>
-          <p className="footer__reg">
-            Masarat Talent Limited · Rwanda Reg: REG-2026-757135<br />
-            TIN: 156063202 · Tony Elumelu Foundation Entrepreneur 2026
+          <p className="footer__legal">
+            {site.legalName}, {site.city}. Company registration{' '}
+            <span className="nowrap">{site.registration}</span>.
           </p>
         </div>
 
-        <div className="footer__links">
-          <h4>Platform</h4>
-          <Link to="/">Home</Link>
-          <Link to="/demo">Live Demo</Link>
-          <Link to="/about">About Us</Link>
+        <nav className="footer__links" aria-label="Site">
+          <h2>Site</h2>
+          <Link to="/employers">Employers</Link>
+          <Link to="/talent">Job seekers</Link>
+          <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
-        </div>
+          <Link to="/privacy">Privacy notice</Link>
+        </nav>
 
         <div className="footer__links">
-          <h4>Connect</h4>
-          <a href="https://www.linkedin.com/company/masarat-talent/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="mailto:hello@masaratalent.com">hello@masaratalent.com</a>
-          <a href="https://github.com/elhadiabdelmuneim-sketch/masarat-talent" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <h2>Contact</h2>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
 
-      <div className="footer__bottom">
-        <div className="container">
-          <p>© 2026 Masarat Talent Limited. All rights reserved. Built on AWS.</p>
-        </div>
+      <div className="container footer__bottom">
+        <p>© 2026 {site.legalName}. All rights reserved.</p>
       </div>
     </footer>
   )

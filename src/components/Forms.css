@@ -1,0 +1,36 @@
+/* Shared by the employer request form and the job-seeker sign-up form. */
+.form { display: grid; gap: 22px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); }
+.section--white .form { background: var(--paper); }
+.form__intro { color: var(--slate); font-size: 0.95rem; }
+.form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form__wait { color: var(--slate); font-size: 0.95rem; }
+.field { display: grid; gap: 6px; align-content: start; }
+.field--full { grid-column: 1 / -1; }
+.field__label { font-weight: 700; font-size: 0.95rem; }
+.field__hint { color: var(--slate); font-size: 0.875rem; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 11px 14px;
+  border: 1.5px solid #7682A8; border-radius: 8px; background: var(--white);
+  color: var(--ink); font: inherit;
+}
+.field textarea { resize: vertical; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: #5F6A8E; opacity: 1; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.field textarea[readonly] { background: var(--paper); font-size: 0.95rem; }
+
+.check { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; font-size: 0.95rem; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--blue); }
+.check a { font-weight: 700; }
+
+/* Result message shown after a form is sent */
+.notice { display: grid; gap: 14px; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-left: 6px solid var(--blue); border-radius: var(--radius); background: var(--white); scroll-margin-top: 96px; }
+.notice:focus { outline: none; }
+.notice--ok { border-left-color: var(--ok); }
+.notice--error { border-left-color: var(--flag); background: var(--flag-bg); }
+.notice__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.notice a:not(.plate) { font-weight: 700; }
+.notice .text-button, .notice .btn { justify-self: start; }
+
+@media (max-width: 600px) {
+  .form__grid { grid-template-columns: 1fr; }
+}
