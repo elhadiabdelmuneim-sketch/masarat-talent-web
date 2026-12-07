@@ -1,12 +1,5 @@
 import { useEffect } from 'react'
-import {
-  BrowserRouter,
-  MemoryRouter,
-  Routes,
-  Route,
-  Navigate,
-  useLocation,
-} from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -17,9 +10,6 @@ import Contact from './pages/Contact'
 import Privacy from './pages/Privacy'
 import NotFound from './pages/NotFound'
 import { isPreview } from './site'
-
-// The live site uses normal web addresses. The private preview keeps its place in memory.
-const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter
 
 // Moves to the top of a new page, or to the named section when a link points at one.
 function ScrollManager() {
@@ -37,9 +27,11 @@ function ScrollManager() {
   return null
 }
 
+// The whole site, without the part that follows the web address. That part is added
+// by whoever draws the app: main.jsx in the browser, render-pages.jsx during the build.
 export default function App() {
   return (
-    <Router>
+    <>
       <ScrollManager />
       <a className="skip-link" href="#main">Skip to content</a>
       {isPreview && (
@@ -61,6 +53,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-    </Router>
+    </>
   )
 }

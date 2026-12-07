@@ -20,7 +20,10 @@ Built with React and Vite. It is a static site: there is no server to run.
 - **Company facts** (email, LinkedIn, registration number, form addresses): `src/site.js`
 - **Page text**: one file per page in `src/pages/`
 - **Page titles and descriptions** (browser tab, search results, link previews):
-  `src/pageMeta.js`
+  `src/pageMeta.js`. The home page title is the company name followed by
+  `SITE_TAGLINE` from the same file
+- **Company details that search engines read** (name, city, founder, LinkedIn):
+  `src/site.js`. The build writes them into the home page
 - **Colours, fonts and shared building blocks**: `src/index.css`
 - **Styles of one page or component**: the `.css` file next to it, such as
   `src/pages/Home.css` or `src/components/Navbar.css`
@@ -57,11 +60,23 @@ npm run build
 
 The finished site is written to the `dist` folder.
 
-The build writes one HTML file per page (`employers.html`, `talent.html` and so on)
-and a `404.html`. Each is the same app with that page's own title and description.
-Because of these files, every page address opens directly on any static host, and
-each page has its own link preview. A new page needs an entry in `src/pageMeta.js`
-and a route in `src/App.jsx`.
+The build has three steps, all run by that one command. It builds the site, builds a
+copy of the app that the build itself can run, and then `scripts/write-pages.mjs`
+writes one HTML file per page (`employers.html`, `talent.html` and so on) and a
+`404.html`. Each file carries that page's own title, description and full text.
+
+Because of these files:
+
+- every page address opens directly on any static host;
+- each page has its own link preview;
+- search engines and AI assistants can read a page without running its script.
+
+When a page opens in a browser, the app takes over the text that is already there, so
+nothing is drawn twice. Page text is still written in one place only: the page's file
+in `src/pages/`.
+
+A new page needs an entry in `src/pageMeta.js`, a route in `src/App.jsx` and a line in
+`public/sitemap.xml`.
 
 ## Publish it on Cloudflare
 
@@ -75,6 +90,11 @@ site itself, with build command `npm run build` and output folder `dist`.
 `public/_headers` sets security headers and `public/_redirects` sends the old
 `/demo` address to `/talent` on hosts that read those files. On hosts that do not,
 `demo.html` opens the site, which then moves the visitor to `/talent`.
+
+Cloudflare's **Email Address Obfuscation** setting is on by default. It rewrites email
+addresses in a page as it serves it, which would hide the address from search engines
+and AI assistants. The page files wrap the page text in Cloudflare's `email_off`
+comments, so the pages are served as built whatever that setting says.
 
 ## Settings
 
