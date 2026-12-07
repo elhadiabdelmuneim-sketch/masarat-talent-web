@@ -19,6 +19,8 @@ Built with React and Vite. It is a static site: there is no server to run.
 
 - **Company facts** (email, LinkedIn, registration number, form addresses): `src/site.js`
 - **Page text**: one file per page in `src/pages/`
+- **Page titles and descriptions** (browser tab, search results, link previews):
+  `src/pageMeta.js`
 - **Colours, fonts and shared building blocks**: `src/index.css`
 - **Styles of one page or component**: the `.css` file next to it, such as
   `src/pages/Home.css` or `src/components/Navbar.css`
@@ -55,20 +57,24 @@ npm run build
 
 The finished site is written to the `dist` folder.
 
-## Publish it on Cloudflare Pages
+The build writes one HTML file per page (`employers.html`, `talent.html` and so on)
+and a `404.html`. Each is the same app with that page's own title and description.
+Because of these files, every page address opens directly on any static host, and
+each page has its own link preview. A new page needs an entry in `src/pageMeta.js`
+and a route in `src/App.jsx`.
 
-**By upload (how the site is published today):** open the Pages project, choose
-**Create a new deployment**, pick the production environment, and upload the
-`dist` folder or a zip of what is inside it. `index.html` must be at the top level
-of what you upload.
+## Publish it on Cloudflare
 
-**From GitHub:** a project connected to this repository builds on every push with
-build command `npm run build` and output folder `dist`. A project created by
-upload cannot be switched to GitHub later, so this needs a new Pages project.
+**By upload (how the site is published today):** open the site's project under
+Workers & Pages, choose **New deployment**, and upload the `dist` folder or a zip of
+what is inside it. `index.html` must be at the top level of what you upload.
 
-`public/_headers` sets security headers and `public/_redirects` handles the old
-`/demo` address. Do not add a `404.html` file: without one, Cloudflare Pages
-serves the site for every address, which the page links rely on.
+**From GitHub:** a Cloudflare project connected to this repository can build the
+site itself, with build command `npm run build` and output folder `dist`.
+
+`public/_headers` sets security headers and `public/_redirects` sends the old
+`/demo` address to `/talent` on hosts that read those files. On hosts that do not,
+`demo.html` opens the site, which then moves the visitor to `/talent`.
 
 ## Settings
 

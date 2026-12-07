@@ -1,6 +1,7 @@
 import PageHead from '../components/PageHead'
 import EmployerRequestForm from '../components/EmployerRequestForm'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 
 const youGet = [
   'A 20-minute intake call to pin down the role, three must-haves, hours, pay range and start date.',
@@ -32,10 +33,7 @@ const measures = [
 ]
 
 export default function Employers() {
-  usePageMeta(
-    'For employers',
-    'Request a shortlist of candidates whose skills, identity and references are checked before you see them. Free 30-day pilot for three employers.',
-  )
+  usePageMeta(pageMeta.employers)
 
   return (
     <>

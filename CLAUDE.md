@@ -35,8 +35,9 @@ repo. Do not invent or alter these values without explicit instruction:
 - **Rule**: always branch off staging, open PRs into staging, never commit or push
   directly to main. Production deploys only happen by deliberately merging staging → main.
 - **Hosting note (December 2026)**: masaratalent.com is currently served from Cloudflare
-  Pages by uploading the built dist/ folder (see README.md). Check with the founder
-  whether the two Amplify environments above are still active before relying on them.
+  (a static-files project under Workers & Pages) by uploading the built dist/ folder
+  (see README.md). Check with the founder whether the two Amplify environments above
+  are still active before relying on them.
 
 ## Common Development Commands
 npm install       - install deps
@@ -55,6 +56,7 @@ src/
                     /about (About), /contact (Contact), /privacy (Privacy); /demo redirects
                     to /talent; any other address shows NotFound
   site.js         - company facts and form addresses used across the site
+  pageMeta.js     - title and description of every page; read by the pages and by the build
   index.css       - shared styles: fonts, colours, base text, buttons, steps, rows
   components/     - Navbar, Footer, PageHead, Arrow, Chip, EmployerRequestForm,
                     TalentSignupForm (the two forms share Forms.css)
@@ -63,6 +65,10 @@ src/
                     with styles of its own pairs its .jsx with a .css file
   assets/         - images
 public/           - favicon, link-preview image, robots.txt, sitemap.xml, _headers, _redirects
+vite.config.js    - besides the usual build, writes one HTML file per page (employers.html,
+                    talent.html, ...) and 404.html into dist/, so every page address opens
+                    directly on a static host. A new page needs an entry in src/pageMeta.js
+                    and a route in App.jsx.
 
 ## External Integrations
 - **Candidate intake (components/TalentSignupForm.jsx, shown on /talent)**: POSTs the

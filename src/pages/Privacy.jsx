@@ -1,13 +1,11 @@
 import PageHead from '../components/PageHead'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 import { site } from '../site'
 import './Privacy.css'
 
 export default function Privacy() {
-  usePageMeta(
-    'Privacy notice',
-    'How Masarat Talent collects, uses, stores and shares personal data from job seekers and employers.',
-  )
+  usePageMeta(pageMeta.privacy)
 
   return (
     <>
