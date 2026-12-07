@@ -1,169 +1,169 @@
 import { Link } from 'react-router-dom'
-import founderPhoto from '../assets/founder.jpg'
+import founderPhoto from '../assets/founder-web.jpg'
+import Arrow from '../components/Arrow'
+import PageHead from '../components/PageHead'
+import usePageMeta from '../hooks/usePageMeta'
 import './About.css'
 
+const credentials = [
+  'MSc International Management',
+  'AWS Certified AI Practitioner',
+  'Six Sigma Black Belt training',
+  'TEF Entrepreneur 2026',
+]
+
 const values = [
-  { icon: '◈', title: 'Access Over Gatekeeping', desc: 'We believe merit should determine opportunity, not geography, displacement status, or which bank will accept your account.' },
-  { icon: '◉', title: 'Dignity in Every Placement', desc: 'We do not process candidates. We partner with professionals. Every interaction reflects the respect they are owed.' },
-  { icon: '◎', title: 'Africa as a Source, Not a Story', desc: 'Our talent is not a charity narrative. They are engineers, analysts, managers, and operators with world-class credentials.' },
-  { icon: '◆', title: 'Transparency by Design', desc: 'Candidates know what employers see. Employers know what candidates expect. No hidden filters, no opaque rejection.' },
+  {
+    title: 'Access over gatekeeping',
+    text: 'Merit should decide opportunity, not geography, displacement status, or which bank will accept your account.',
+  },
+  {
+    title: 'Dignity in every placement',
+    text: 'We do not process candidates. We partner with professionals, and every exchange should show the respect they are owed.',
+  },
+  {
+    title: 'Africa as a source, not a story',
+    text: 'Our talent is not a charity narrative. They are engineers, analysts, managers and operators with real credentials.',
+  },
+  {
+    title: 'Transparency by design',
+    text: 'Candidates know what employers see. Employers know what candidates expect. No hidden filters, no unexplained rejection.',
+  },
 ]
 
 const milestones = [
-  { date: 'Feb 2026', event: 'Concept validated through personal displacement experience as a Sudanese professional in Dubai' },
-  { date: 'Mar 2026', event: 'Masarat Talent Limited registered with Rwanda Development Board (REG-2026-757135)' },
-  { date: 'Apr 2026', event: 'Selected as Tony Elumelu Foundation 2026 Entrepreneur — 1 of ~5,000 from 54 African nations' },
-  { date: 'Apr 2026', event: 'AWS AI Practitioner certification completed. Masarat Talent Career Compass built on PartyRock.' },
-  { date: 'May 2026', event: 'Full Bedrock Agent pipeline live: screening → matching → outreach → SES email notifications' },
-  { date: 'May 2026', event: '10 customer validation interviews completed. 25+ verified candidates in active pipeline.' },
-  { date: 'Jun 2026', event: 'TEF Business Plan & Pitch Video Submission — seed capital round' },
+  ['Feb 2026', 'Concept shaped by the founder’s own displacement as a Sudanese professional in Dubai.'],
+  ['Mar 2026', 'Masarat Talent Limited registered with the Rwanda Development Board.'],
+  ['Apr 2026', 'Selected for the Tony Elumelu Foundation Entrepreneurship Programme 2026.'],
+  ['Apr 2026', 'AWS AI Practitioner certification completed. Masarat Talent Career Compass built on PartyRock.'],
+  ['May 2026', 'AI pipeline live on Amazon Bedrock: screening, matching, outreach drafts and email notifications.'],
+  ['May 2026', '25+ verified candidates in the talent pool.'],
+  ['Jun 2026', 'TEF business plan and pitch video submitted.'],
+  ['Sep 2026', 'Completed the Online Sprint of AltaLab Fall 2026, the founder programme of AltaIR Capital.'],
+  ['Nov 2026', 'TEF seed capital received.'],
+  ['Dec 2026', 'Pilot places opened for three employers.'],
 ]
 
 export default function About() {
-  return (
-    <div className="about-page">
+  usePageMeta(
+    'About',
+    'Masarat Talent was founded by Abdelmoneim Nooh after his own displacement. Masarat means pathways in Arabic.',
+  )
 
-      {/* Header */}
-      <div className="about-header">
+  return (
+    <>
+      <PageHead title="Built from displacement. Designed for access.">
+        Masarat Talent was not designed in a boardroom. It was lived.
+      </PageHead>
+
+      <section className="section section--white" aria-labelledby="founder-title">
+        <div className="container founder">
+          <div className="founder__side">
+            <img
+              className="founder__photo"
+              src={founderPhoto}
+              alt="Abdelmoneim Nooh, founder of Masarat Talent"
+              width="640"
+              height="800"
+              decoding="async"
+            />
+            <ul className="founder__creds">
+              {credentials.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="founder__text">
+            <h2 id="founder-title">Abdelmoneim Nooh</h2>
+            <p className="founder__role">Founder and Managing Director, Masarat Talent Limited</p>
+            <p>
+              I am a Sudanese engineer and operations leader with eleven years of
+              experience across plastics manufacturing, telecom support, technical
+              sales and AI data work. I hold an MSc in International Management from
+              Tomsk State University and an AWS AI Practitioner certification, and I
+              completed Six Sigma Black Belt training.
+            </p>
+            <p>
+              In 2024, displacement put me on the same side of the problem I had read
+              about in reports. My credentials, my network and my skills were real,
+              but the systems to earn from them remotely were closed to someone in my
+              situation. I could not receive payments. I could not easily verify my
+              identity to platforms.
+            </p>
+            <p>
+              Masarat Talent is the company I needed to exist. It started with
+              displaced professionals like me, and today it connects employers with
+              job seekers across emerging markets.
+            </p>
+            <blockquote className="pull">
+              <p>
+                I have an MSc, Six Sigma Black Belt training and eleven years of
+                experience. But when I was displaced, I could not even receive a
+                wire transfer.
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section className="statement" aria-label="Our belief">
         <div className="container">
-          <p className="section-label fade-up">Our Story</p>
-          <h1 className="fade-up-2">Built from displacement.<br />Designed for access.</h1>
-          <p className="about-header__sub fade-up-3">
-            Masarat Talent was not designed in a boardroom. It was lived.
+          <p className="statement__line">
+            Africa doesn’t have a talent problem. It has an access problem.
+          </p>
+          <p className="statement__note">
+            Masarat means pathways in Arabic. That is what we build.
           </p>
         </div>
-      </div>
-
-      {/* Founder Story */}
-      <section className="section founder-section">
-        <div className="container founder-inner">
-          <div className="founder-photo-wrapper">
-            <div className="founder-photo-placeholder">
-              <img src={founderPhoto} alt="Abdelmoneim Nooh" style={{width:'100%', height:'100%', objectFit:'cover', borderRadius:'12px'}} />
-            </div>
-            <div className="founder-credentials">
-              <div className="cred-badge">Six Sigma Black Belt</div>
-              <div className="cred-badge">MSc International Management</div>
-              <div className="cred-badge">AWS AI Practitioner</div>
-              <div className="cred-badge">TEF Entrepreneur 2026</div>
-            </div>
-          </div>
-          <div className="founder-text">
-            <p className="section-label">The Founder</p>
-            <h2>Abdelmoneim Nooh</h2>
-            <p className="founder-role">Founder & Managing Director, Masarat Talent Limited</p>
-            <div className="gold-line" style={{ margin: '20px 0' }} />
-            <p>
-              I am a Sudanese engineer and operations leader with nine years of experience across
-              plastics manufacturing, telecom operations, and digital transformation. I hold an MSc
-              in International Management from Tomsk State University, a Six Sigma Black Belt, and
-              an AWS AI Practitioner certification. My career has spanned process engineering,
-              continuous improvement, and stakeholder co-creation across two continents.
-            </p>
-            <p style={{ marginTop: '16px' }}>
-              In 2024, displacement put me on the same side of the problem I had read about in
-              reports. Suddenly, my credentials, my network, and my skills were real — but
-              the systems to monetize them remotely were not accessible to someone in my
-              situation. I could not receive payments. I could not easily verify my identity
-              to platforms. I was, in the industry's language, "unbanked and unreachable."
-            </p>
-            <p style={{ marginTop: '16px' }}>
-              Masarat Talent is the company I needed to exist. It is a two-sided marketplace
-              that meets displaced professionals where they are and connects them to the global
-              employers actively looking for exactly what they offer.
-            </p>
-            <div className="founder-quote">
-              "Masarat" means "pathways" in Arabic. That is precisely what we build.
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* Mission */}
-      <section className="section mission-section">
+      <section className="section" aria-labelledby="values-title">
         <div className="container">
-          <div className="text-center" style={{ marginBottom: '56px' }}>
-            <p className="section-label">Our Mission</p>
-            <h2>What we stand for</h2>
-            <div className="gold-line" />
+          <div className="section__head">
+            <h2 id="values-title">What we stand for</h2>
           </div>
-          <div className="values-grid">
-            {values.map(({ icon, title, desc }) => (
-              <div key={title} className="card value-card">
-                <div className="value-icon">{icon}</div>
-                <h4>{title}</h4>
-                <p>{desc}</p>
-              </div>
+          <div className="values">
+            {values.map(({ title, text }) => (
+              <article key={title} className="values__item">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className="section timeline-section">
+      <section className="section section--white" aria-labelledby="timeline-title">
         <div className="container">
-          <div className="text-center" style={{ marginBottom: '56px' }}>
-            <p className="section-label">Traction</p>
-            <h2>Built fast. Built real.</h2>
-            <div className="gold-line" />
+          <div className="section__head">
+            <h2 id="timeline-title">The path so far</h2>
           </div>
-          <div className="timeline">
-            {milestones.map(({ date, event }, i) => (
-              <div key={i} className="timeline__item">
-                <div className="timeline__date">{date}</div>
-                <div className="timeline__dot" />
-                <div className="timeline__event">{event}</div>
-              </div>
+          <ol className="timeline">
+            {milestones.map(([date, event]) => (
+              <li key={date + event}>
+                <span className="timeline__date">{date}</span>
+                <span className="timeline__event">{event}</span>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Rwanda HQ */}
-      <section className="section-sm rwanda-section">
-        <div className="container rwanda-inner">
-          <div>
-            <p className="section-label">Operational Hub</p>
-            <h3>Headquartered in Rwanda</h3>
-            <p>
-              Masarat Talent Limited is registered with the Rwanda Development Board and operates
-              an active corporate account with I&M Bank Rwanda (SWIFT: IMRWRWRWXXX). Rwanda's
-              stable regulatory environment, strong fintech infrastructure, and African Union
-              integration make it the ideal operational hub for a pan-African remote employment platform.
-            </p>
-            <p style={{ marginTop: '12px' }}>
-              We are proud members of the <strong>UNDP Rwanda</strong> cohort of TEF entrepreneurs
-              launching August 2026.
-            </p>
-          </div>
-          <div className="rwanda-stats">
-            <div className="rwanda-stat">
-              <span>REG-2026-757135</span>
-              <small>RDB Registration</small>
-            </div>
-            <div className="rwanda-stat">
-              <span>156063202</span>
-              <small>Tax ID (TIN)</small>
-            </div>
-            <div className="rwanda-stat">
-              <span>I&M Bank</span>
-              <small>Banking Partner</small>
-            </div>
+      <section className="section section--blue" aria-labelledby="about-cta-title">
+        <div className="container closing">
+          <h2 id="about-cta-title">Ready to be part of the bridge?</h2>
+          <div className="closing__actions">
+            <Link to="/employers#request" className="plate">
+              <span className="plate__mark"><Arrow size={16} /></span>
+              <span className="plate__text">Request talent</span>
+            </Link>
+            <Link to="/talent#sign-up" className="text-link text-link--light">
+              Join the talent pool
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* CTA */}
-      <div className="about-cta">
-        <div className="container about-cta__inner">
-          <h2>Ready to be part of the bridge?</h2>
-          <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}>
-            <Link to="/demo" className="btn btn-primary btn-lg">Try the Demo →</Link>
-            <Link to="/contact" className="btn btn-outline btn-lg">Get in Touch</Link>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    </>
   )
 }

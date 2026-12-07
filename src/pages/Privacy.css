@@ -1,0 +1,6 @@
+/* Long-form text of the privacy notice. */
+.prose { display: grid; gap: 14px; max-width: 760px; }
+.prose h2 { margin-top: 22px; font-size: 1.45rem; }
+.prose ul { display: grid; gap: 10px; padding-left: 20px; list-style: disc; }
+.prose a { font-weight: 700; }
+.prose__date { color: var(--slate); font-weight: 700; }

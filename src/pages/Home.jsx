@@ -1,182 +1,218 @@
 import { Link } from 'react-router-dom'
+import Arrow from '../components/Arrow'
+import Chip from '../components/Chip'
+import usePageMeta from '../hooks/usePageMeta'
 import './Home.css'
 
-const stats = [
-  { value: '10+',   label: 'Customer Interviews Completed' },
-  { value: '25+',   label: 'Verified Candidates in Pipeline' },
-  { value: '5',     label: 'GCC & EU Employer Contacts' },
-  { value: '2026',  label: 'TEF Entrepreneur Cohort' },
-]
-
-const howItWorks = [
+// Sample rows for the example shortlist in the hero. These are not real people.
+const exampleShortlist = [
   {
-    step: '01',
-    title: 'Prepare',
-    desc: 'We assess your skills, location, and work authorization to build your remote-ready profile.',
-    icon: '◈',
+    name: 'Candidate A',
+    status: 'verified',
+    reason: 'Identity, two references and the work sample are all checked.',
   },
   {
-    step: '02',
-    title: 'Match',
-    desc: 'Our AI pipeline matches you against vetted remote roles across GCC and Europe in seconds.',
-    icon: '◉',
+    name: 'Candidate B',
+    status: 'pending',
+    reason: 'The second referee has not replied yet.',
   },
   {
-    step: '03',
-    title: 'Place',
-    desc: 'We handle employer outreach, introduction, and follow-up until you land the role.',
-    icon: '◎',
+    name: 'Candidate C',
+    status: 'flagged',
+    reason: 'The certificate date differs from the issuing register. A person is reviewing it.',
   },
 ]
 
-const audiences = [
+const steps = [
   {
-    title: 'For Displaced Professionals',
-    tag: 'The Stranded Expert',
-    desc: 'You have the skills. You have the experience. But displacement, banking restrictions, or geography have cut you off from the global economy. We are the bridge.',
-    cta: 'Apply as Talent',
-    link: '/demo',
-    dark: true,
+    title: 'The employer shares the role',
+    text: 'The role, three must-haves, working hours, pay range and start date.',
   },
   {
-    title: 'For Forward-Thinking Employers',
-    tag: 'GCC & Europe',
-    desc: 'Access a verified pipeline of pre-screened African professionals ready to work remotely. ESG-aligned hiring, significantly lower cost, world-class talent.',
-    cta: 'Hire Talent',
-    link: '/contact',
-    dark: false,
+    title: 'AI screens and ranks',
+    text: 'Our pipeline screens the talent pool against the role and ranks the closest matches.',
   },
+  {
+    title: 'Checks, then a person reviews',
+    text: 'Identity, references, a work-sample test and remote-work readiness. A person reviews every shortlist.',
+  },
+  {
+    title: 'The shortlist arrives',
+    text: 'Three to five candidates, each marked verified, pending or flagged, with the reason.',
+  },
+  {
+    title: 'Interviews and onboarding',
+    text: 'We schedule the interviews and give the employer an onboarding checklist.',
+  },
+]
+
+const facts = [
+  ['Company', 'Masarat Talent Limited, registered in Kigali, Rwanda, in March 2026.'],
+  [
+    'Programmes',
+    'Selected for the Tony Elumelu Foundation Entrepreneurship Programme 2026. Completed the Online Sprint of AltaLab Fall 2026, the founder programme of AltaIR Capital.',
+  ],
+  ['Talent pool', '25+ verified candidates.'],
+  ['Technology', 'An AI screening and matching pipeline running on Amazon Web Services.'],
+  ['Stage', 'Pre-revenue. Our first employer pilots are open now.'],
 ]
 
 export default function Home() {
+  usePageMeta(
+    '',
+    'Masarat Talent is an AI-powered cross-border recruitment and talent mobility platform connecting employers with job seekers across emerging markets.',
+  )
+
   return (
-    <div className="home">
-
-      {/* ── Hero ─────────────────────────────── */}
+    <>
       <section className="hero">
-        <div className="hero__bg-pattern" aria-hidden="true" />
-        <div className="container hero__content">
-          <p className="section-label fade-up">Remote Employment Marketplace · Rwanda · Est. 2026</p>
-          <h1 className="hero__headline fade-up-2">
-            Africa doesn't have<br />
-            <em className="text-gold">a talent problem.</em><br />
-            It has an access problem.
-          </h1>
-          <p className="hero__sub fade-up-3">
-            Masarat Talent connects displaced African professionals with vetted
-            remote employers in the GCC and Europe — through verified screening,
-            AI-powered matching, and end-to-end placement support.
-          </p>
-          <div className="hero__ctas fade-up-4">
-            <Link to="/demo" className="btn btn-primary btn-lg">
-              Try Live Demo →
-            </Link>
-            <Link to="/about" className="btn btn-outline btn-lg">
-              Our Story
-            </Link>
-          </div>
-        </div>
-
-        {/* Stats strip */}
-        <div className="hero__stats">
-          <div className="container hero__stats-grid">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="hero__stat">
-                <span className="hero__stat-value">{value}</span>
-                <span className="hero__stat-label">{label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── The Problem ──────────────────────── */}
-      <section className="section problem-section">
-        <div className="container">
-          <div className="problem-inner">
-            <div className="problem-text">
-              <p className="section-label">The Problem</p>
-              <h2>Qualified. Available.<br />Locked out.</h2>
-              <div className="gold-line" style={{ margin: '20px 0' }} />
-              <p>
-                Millions of African professionals — engineers, managers, analysts,
-                operations leaders — are displaced from global opportunity not by lack
-                of skill, but by legal, geographic, and structural barriers.
-              </p>
-              <p style={{ marginTop: '16px' }}>
-                Meanwhile, employers in the GCC and Europe face a skills gap
-                and rising talent costs. The match exists. The bridge doesn't — until now.
-              </p>
-            </div>
-            <div className="problem-quote">
-              <blockquote>
-                "I have a Six Sigma Black Belt, an MSc, and 9 years of operations
-                experience. But when I was displaced, I couldn't even receive
-                a wire transfer."
-              </blockquote>
-              <cite>— Abdelmoneim Nooh, Founder & MD, Masarat Talent</cite>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── How It Works ─────────────────────── */}
-      <section className="section how-section">
-        <div className="container">
-          <div className="text-center" style={{ marginBottom: '56px' }}>
-            <p className="section-label">The Process</p>
-            <h2>Prepare → Match → Place</h2>
-            <div className="gold-line" />
-          </div>
-          <div className="how-grid">
-            {howItWorks.map(({ step, title, desc, icon }) => (
-              <div key={step} className="card how-card">
-                <div className="how-card__step">{step}</div>
-                <div className="how-card__icon">{icon}</div>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Two Audiences ────────────────────── */}
-      <section className="section audience-section">
-        <div className="container">
-          <div className="text-center" style={{ marginBottom: '56px' }}>
-            <p className="section-label">Who We Serve</p>
-            <h2>A platform for both sides</h2>
-            <div className="gold-line" />
-          </div>
-          <div className="audience-grid">
-            {audiences.map(({ title, tag, desc, cta, link, dark }) => (
-              <div key={title} className={`audience-card ${dark ? 'audience-card--dark' : 'audience-card--light'}`}>
-                <span className="section-label">{tag}</span>
-                <h3>{title}</h3>
-                <p>{desc}</p>
-                <Link to={link} className={`btn ${dark ? 'btn-primary' : 'btn-outline-dark'}`} style={{ marginTop: '24px' }}>
-                  {cta} →
-                </Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA Strip ────────────────────────── */}
-      <section className="cta-strip">
-        <div className="container cta-strip__inner">
+        <div className="container hero__grid">
           <div>
-            <h2>Ready to see it in action?</h2>
-            <p>Try our live AI-powered matching demo — powered by Amazon Bedrock.</p>
+            <h1>We connect employers with job seekers across emerging markets.</h1>
+            <p className="hero__lede">
+              Masarat Talent is an AI-powered cross-border recruitment and talent
+              mobility platform. Employers get a shortlist of candidates whose skills
+              and credentials are checked before they see it. Job seekers never pay.
+            </p>
+            <div className="signs">
+              <Link to="/employers#request" className="sign">
+                <span className="sign__mark"><Arrow size={20} /></span>
+                <span>
+                  <span className="sign__small">Employers</span>
+                  <span className="sign__big">Request talent</span>
+                </span>
+              </Link>
+              <Link to="/talent#sign-up" className="sign sign--line">
+                <span className="sign__mark"><Arrow size={20} /></span>
+                <span>
+                  <span className="sign__small">Job seekers</span>
+                  <span className="sign__big">Join the talent pool</span>
+                </span>
+              </Link>
+            </div>
           </div>
-          <Link to="/demo" className="btn btn-primary btn-lg">
-            Launch Demo →
+
+          <figure className="board" aria-labelledby="board-title">
+            <div className="board__head">
+              <figcaption id="board-title" className="board__title">Example shortlist</figcaption>
+              <span className="board__tag">Sample data</span>
+            </div>
+            <p className="board__role">Customer support specialist, remote</p>
+            <ul className="board__rows">
+              {exampleShortlist.map(({ name, status, reason }) => (
+                <li key={name} className="board__row">
+                  <span className="board__name">{name}</span>
+                  <Chip status={status} />
+                  <span className="board__reason">{reason}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="board__foot">
+              Every status comes with its reason, and a person reviews every shortlist.
+            </p>
+          </figure>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="who-title">
+        <div className="container">
+          <div className="section__head">
+            <h2 id="who-title">One checked shortlist, two sides.</h2>
+            <p className="lede">
+              Employers hire across borders with the checking already done. Job
+              seekers get put forward on what they can prove.
+            </p>
+          </div>
+
+          <div className="duo">
+            <article className="panel panel--blue">
+              <p className="panel__who">For employers</p>
+              <h3>Hire across borders without doing the checks yourself.</h3>
+              <ul className="ticks">
+                <li><Arrow size={14} /><span>A shortlist of three to five candidates for each role.</span></li>
+                <li><Arrow size={14} /><span>Skills, identity and references checked first.</span></li>
+                <li><Arrow size={14} /><span>Help with the paperwork when you choose someone.</span></li>
+              </ul>
+              <Link to="/employers" className="text-link">See how the pilot works</Link>
+            </article>
+
+            <article className="panel panel--white">
+              <p className="panel__who">For job seekers</p>
+              <h3>One checked profile, put forward to employers abroad.</h3>
+              <ul className="ticks">
+                <li><Arrow size={14} /><span>Free at every stage.</span></li>
+                <li><Arrow size={14} /><span>Remote roles first, so you can work from where you live.</span></li>
+                <li><Arrow size={14} /><span>You see what employers see.</span></li>
+              </ul>
+              <Link to="/talent" className="text-link">See how to join</Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--white" aria-labelledby="how-title">
+        <div className="container">
+          <div className="section__head">
+            <h2 id="how-title">From an open role to a checked shortlist.</h2>
+          </div>
+          <ol className="path">
+            {steps.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="pilot-title">
+        <div className="container band__inner">
+          <div>
+            <h2 id="pilot-title">Free 30-day pilot for three employers.</h2>
+            <p>
+              Give us one live remote support or back-office role. We deliver a
+              checked shortlist, and you tell us what worked.
+            </p>
+          </div>
+          <Link to="/employers#request" className="plate plate--blue">
+            <span className="plate__mark"><Arrow size={16} /></span>
+            <span className="plate__text">Request a pilot</span>
           </Link>
         </div>
       </section>
 
-    </div>
+      <section className="section" aria-labelledby="facts-title">
+        <div className="container">
+          <div className="section__head">
+            <h2 id="facts-title">Where we are today.</h2>
+            <p className="lede">We are an early company, and we say so.</p>
+          </div>
+          <dl className="ledger">
+            {facts.map(([label, value]) => (
+              <div key={label} className="ledger__row">
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section section--blue" aria-labelledby="start-title">
+        <div className="container closing">
+          <h2 id="start-title">Tell us the role you need to fill.</h2>
+          <div className="closing__actions">
+            <Link to="/employers#request" className="plate">
+              <span className="plate__mark"><Arrow size={16} /></span>
+              <span className="plate__text">Request talent</span>
+            </Link>
+            <Link to="/talent#sign-up" className="text-link text-link--light">
+              Looking for work? Join the talent pool
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
