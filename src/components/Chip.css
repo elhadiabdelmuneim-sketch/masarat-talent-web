@@ -1,0 +1,5 @@
+/* Status chip: verified, pending or flagged. */
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 8px; border-radius: 999px; font-size: 0.8125rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.chip--verified { background: var(--ok-bg); color: var(--ok); }
+.chip--pending { background: var(--wait-bg); color: var(--wait); }
+.chip--flagged { background: var(--flag-bg); color: var(--flag); }

@@ -1,0 +1,4 @@
+/* Blue heading band at the top of every inner page. */
+.page-head { background: var(--blue); color: var(--white); padding-block: clamp(40px, 6vw, 76px); }
+.page-head h1 { max-width: 20ch; }
+.page-head p { margin-top: 18px; max-width: 54ch; font-size: 1.2rem; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }

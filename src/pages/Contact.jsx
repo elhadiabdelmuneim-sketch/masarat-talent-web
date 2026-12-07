@@ -1,136 +1,113 @@
+import { Link } from 'react-router-dom'
+import PageHead from '../components/PageHead'
+import usePageMeta from '../hooks/usePageMeta'
+import { site } from '../site'
 import './Contact.css'
-
-const contacts = [
-  {
-    icon: '✉',
-    label: 'General Enquiries',
-    value: 'hello@masaratalent.com',
-    href: 'mailto:hello@masaratalent.com',
-    hint: 'Talent, employers, partnerships',
-  },
-  {
-    icon: '💼',
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/engrabdelmoneim',
-    href: 'https://www.linkedin.com/in/engrabdelmoneim',
-    hint: 'Connect with the founder',
-  },
-  {
-    icon: '🌍',
-    label: 'Headquarters',
-    value: 'Kigali, Rwanda',
-    href: null,
-    hint: 'Masarat Talent Limited · REG-2026-757135',
-  },
-  {
-    icon: '🏦',
-    label: 'Banking Partner',
-    value: 'I&M Bank Rwanda',
-    href: null,
-    hint: 'SWIFT: IMRWRWRWXXX',
-  },
-]
 
 const faqs = [
   {
-    q: 'Is this platform free for job seekers?',
-    a: 'We offer a free tier for profile submission and basic matching. Our premium subscription ($15/month) includes priority screening, coaching sessions, and direct employer introductions.',
+    q: 'Is Masarat Talent free for job seekers?',
+    a: 'Yes. Job seekers never pay Masarat Talent, at any stage. Employers pay for the service.',
   },
   {
-    q: 'What types of roles do you focus on?',
-    a: 'We focus exclusively on remote-compatible roles: operations, project management, engineering, data analysis, digital transformation, and administrative roles with GCC and European employers.',
+    q: 'What does it cost employers?',
+    a: 'The pilot is free for 30 days. After that, employers pay a monthly subscription, and we are setting the price with our pilot partners.',
   },
   {
-    q: 'How are employers verified?',
-    a: 'All employers go through a manual vetting process before accessing the candidate pipeline. We prioritize ESG-committed SMEs and NGOs with documented remote work policies.',
+    q: 'Which roles do you cover?',
+    a: 'Our first pilots cover remote support and back-office roles. Tell us about other roles and we will say honestly whether we can help.',
   },
   {
-    q: 'Do you support candidates with displacement documentation issues?',
-    a: 'Yes. That is a core part of our mission. We work with candidates to identify remote-eligible work arrangements that do not require physical relocation or complex visa processes.',
+    q: 'How do you check employers?',
+    a: 'A person checks every employer before they see a candidate. We speak to them first and confirm the role, the hours and the pay range.',
   },
   {
-    q: 'How long does placement typically take?',
-    a: 'Our target is 60–90 days from profile submission to first employer introduction for qualified candidates. Placement timelines vary by role and employer response times.',
+    q: 'Do you support candidates with displacement or documentation problems?',
+    a: 'Yes. That is where Masarat Talent started. We look for remote work arrangements that do not need you to relocate or go through a complex visa process.',
+  },
+  {
+    q: 'How long does a placement take?',
+    a: 'We do not promise a timeline yet. Our first employer pilots are open now, and we will publish real figures once they finish.',
   },
 ]
 
 export default function Contact() {
+  usePageMeta(
+    'Contact',
+    'Contact Masarat Talent in Kigali, Rwanda. Employers, job seekers and partner organisations can write to hello@masaratalent.com.',
+  )
+
   return (
-    <div className="contact-page">
+    <>
+      <PageHead title="Let’s build the bridge together.">
+        Employers, job seekers and partner organisations: write to us.
+      </PageHead>
 
-      <div className="contact-header">
-        <div className="container">
-          <p className="section-label fade-up">Get In Touch</p>
-          <h1 className="fade-up-2">Let's build the bridge<br />together.</h1>
-          <p className="contact-header__sub fade-up-3">
-            Whether you are a displaced professional, a remote-friendly employer,
-            or a partner organization — we want to hear from you.
-          </p>
-        </div>
-      </div>
-
-      <section className="section">
-        <div className="container contact-layout">
-
-          {/* Contact cards */}
+      <section className="section section--white">
+        <div className="container cols">
           <div>
-            <p className="section-label">Contact</p>
-            <h2 style={{ marginBottom: '32px' }}>Reach us directly</h2>
-            <div className="contact-cards">
-              {contacts.map(({ icon, label, value, href, hint }) => (
-                <div key={label} className="contact-card card">
-                  <div className="contact-card__icon">{icon}</div>
-                  <div className="contact-card__content">
-                    <span className="contact-card__label">{label}</span>
-                    {href ? (
-                      <a href={href} className="contact-card__value" target="_blank" rel="noopener noreferrer">
-                        {value}
-                      </a>
-                    ) : (
-                      <span className="contact-card__value">{value}</span>
-                    )}
-                    <span className="contact-card__hint">{hint}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <h2>Reach us directly</h2>
+            <dl className="ledger ledger--narrow">
+              <div className="ledger__row">
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
+              <div className="ledger__row">
+                <dt>LinkedIn</dt>
+                <dd>
+                  <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+                    Masarat Talent company page
+                  </a>
+                  <br />
+                  <a href={site.founderLinkedin} target="_blank" rel="noopener noreferrer">
+                    Abdelmoneim Nooh, founder
+                  </a>
+                </dd>
+              </div>
+              <div className="ledger__row">
+                <dt>Office</dt>
+                <dd>
+                  {site.city}
+                  <br />
+                  {site.legalName}, company registration{' '}
+                  <span className="nowrap">{site.registration}</span>
+                </dd>
+              </div>
+            </dl>
 
-            <div className="partner-box">
-              <p className="section-label">Partnerships</p>
-              <h3>Interested in partnering?</h3>
+            <div className="partner">
+              <h3>Partnerships</h3>
               <p>
-                We are actively building relationships with remote staffing platforms,
-                diaspora NGOs, refugee-serving organizations, and ESG-focused employers
-                in the GCC and Europe.
+                We welcome partnerships with remote staffing platforms, diaspora and
+                refugee-serving organisations, development agencies and employers
+                that hire across borders.
               </p>
-              <p style={{ marginTop: '12px' }}>
-                If you represent <strong>Remote.com</strong>, <strong>UNHCR</strong>,
-                <strong> IFC</strong>, <strong>GIZ</strong>, or a similar organization,
-                please reach out directly to discuss strategic partnership.
+              <p>
+                Write to <a href={`mailto:${site.email}`}>{site.email}</a> with a line
+                about your organisation.
               </p>
-              <a href="mailto:hello@masaratalent.com" className="btn btn-primary" style={{ marginTop: '20px' }}>
-                Email for Partnerships →
-              </a>
             </div>
           </div>
 
-          {/* FAQ */}
           <div>
-            <p className="section-label">Common Questions</p>
-            <h2 style={{ marginBottom: '32px' }}>FAQ</h2>
-            <div className="faq-list">
+            <h2>Common questions</h2>
+            <div className="faq">
               {faqs.map(({ q, a }) => (
-                <details key={q} className="faq-item">
+                <details key={q}>
                   <summary>{q}</summary>
                   <p>{a}</p>
                 </details>
               ))}
             </div>
+            <p className="aside-note">
+              For how we handle personal data, read the{' '}
+              <Link to="/privacy">privacy notice</Link>.
+            </p>
           </div>
-
         </div>
       </section>
-
-    </div>
+    </>
   )
 }
