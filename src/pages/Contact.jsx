@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageHead from '../components/PageHead'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 import { site } from '../site'
 import './Contact.css'
 
@@ -32,10 +33,7 @@ const faqs = [
 ]
 
 export default function Contact() {
-  usePageMeta(
-    'Contact',
-    'Contact Masarat Talent in Kigali, Rwanda. Employers, job seekers and partner organisations can write to hello@masaratalent.com.',
-  )
+  usePageMeta(pageMeta.contact)
 
   return (
     <>

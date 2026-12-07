@@ -1,6 +1,7 @@
 import PageHead from '../components/PageHead'
 import TalentSignupForm from '../components/TalentSignupForm'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 
 const steps = [
   {
@@ -41,10 +42,7 @@ const expectations = [
 ]
 
 export default function Talent() {
-  usePageMeta(
-    'For job seekers',
-    'Join the Masarat Talent pool. We check your skills and credentials once and put you forward to employers in other countries. Job seekers never pay.',
-  )
+  usePageMeta(pageMeta.talent)
 
   return (
     <>

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Arrow from '../components/Arrow'
 import Chip from '../components/Chip'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 import './Home.css'
 
 // Sample rows for the example shortlist in the hero. These are not real people.
@@ -58,10 +59,7 @@ const facts = [
 ]
 
 export default function Home() {
-  usePageMeta(
-    '',
-    'Masarat Talent is an AI-powered cross-border recruitment and talent mobility platform connecting employers with job seekers across emerging markets.',
-  )
+  usePageMeta(pageMeta.home)
 
   return (
     <>
