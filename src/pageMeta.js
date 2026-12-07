@@ -2,13 +2,16 @@
 //
 // Two things read this file:
 //   - each page, to set the browser tab title and description (see hooks/usePageMeta.js)
-//   - the build (vite.config.js), which writes one HTML file per page so that every page
-//     address opens directly on a static host and carries its own link preview
+//   - the build (scripts/write-pages.mjs), which writes one HTML file per page so that
+//     every page address opens directly on a static host, carries its own link preview
+//     and can be read by search engines
 //
 // `file` is the HTML file the build writes for the page.
 
 export const SITE_URL = 'https://masaratalent.com'
 export const SITE_NAME = 'Masarat Talent'
+// Follows the name in the title of the home page, which has no title of its own.
+export const SITE_TAGLINE = 'AI-powered cross-border recruitment and talent mobility'
 
 export const pageMeta = {
   home: {
@@ -65,6 +68,8 @@ export const pageMeta = {
 // The old demo address still opens the site, which then moves the visitor to /talent.
 export const oldAddresses = [{ file: 'demo.html', sameAs: 'talent' }]
 
+// "For employers | Masarat Talent" on an inner page. The home page says what the
+// company does: "Masarat Talent | AI-powered cross-border recruitment and talent mobility".
 export function fullTitle(title) {
-  return title ? `${title} | ${SITE_NAME}` : SITE_NAME
+  return title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | ${SITE_TAGLINE}`
 }

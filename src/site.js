@@ -4,8 +4,12 @@ export const site = {
   legalName: 'Masarat Talent Limited',
   email: 'hello@masaratalent.com',
   linkedin: 'https://www.linkedin.com/company/masarat-talent/',
+  founder: 'Abdelmoneim Nooh',
   founderLinkedin: 'https://www.linkedin.com/in/engrabdelmoneim',
   city: 'Kigali, Rwanda',
+  // The same place in the form search engines read (see structuredData.js).
+  locality: 'Kigali',
+  countryCode: 'RW',
   registration: 'REG-2026-757135',
 
   // Talent sign-ups go to the existing AWS intake service.

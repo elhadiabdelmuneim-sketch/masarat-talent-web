@@ -42,7 +42,8 @@ repo. Do not invent or alter these values without explicit instruction:
 ## Common Development Commands
 npm install       - install deps
 npm run dev       - vite dev server
-npm run build     - production build -> dist/
+npm run build     - production build -> dist/ (builds the site, then writes one HTML file
+                    per page with that page's title, description and full text)
 npm run preview   - preview the production build locally
 
 Deploy is automatic via Amplify (amplify.yml): on push, Amplify runs npm install then
@@ -51,11 +52,15 @@ connected branch IS the deploy.
 
 ## Project Structure
 src/
-  main.jsx        - entry point (loads index.css first, then the app)
-  App.jsx         - router — 6 routes: / (Home), /employers (Employers), /talent (Talent),
+  main.jsx        - entry point (loads index.css first, chooses the router, then takes over
+                    the page text written by the build, or draws the app when there is none)
+  App.jsx         - routes — 6 pages: / (Home), /employers (Employers), /talent (Talent),
                     /about (About), /contact (Contact), /privacy (Privacy); /demo redirects
                     to /talent; any other address shows NotFound
+  render-pages.jsx - used only by the build: draws one page to HTML
   site.js         - company facts and form addresses used across the site
+  structuredData.js - company facts in the schema.org format, built from site.js; the
+                    build writes them into the home page for search engines
   pageMeta.js     - title and description of every page; read by the pages and by the build
   index.css       - shared styles: fonts, colours, base text, buttons, steps, rows
   components/     - Navbar, Footer, PageHead, Arrow, Chip, EmployerRequestForm,
@@ -65,10 +70,15 @@ src/
                     with styles of its own pairs its .jsx with a .css file
   assets/         - images
 public/           - favicon, link-preview image, robots.txt, sitemap.xml, _headers, _redirects
-vite.config.js    - besides the usual build, writes one HTML file per page (employers.html,
-                    talent.html, ...) and 404.html into dist/, so every page address opens
-                    directly on a static host. A new page needs an entry in src/pageMeta.js
-                    and a route in App.jsx.
+scripts/
+  write-pages.mjs - last step of npm run build: writes one HTML file per page
+                    (employers.html, talent.html, ...) and 404.html into dist/, each with
+                    the page's own title, description and full text. Every page address
+                    then opens directly on a static host, and search engines and AI
+                    assistants can read the page without running its script. A new page
+                    needs an entry in src/pageMeta.js, a route in App.jsx and a line in
+                    public/sitemap.xml.
+vite.config.js    - the usual Vite settings; nothing page-specific
 
 ## External Integrations
 - **Candidate intake (components/TalentSignupForm.jsx, shown on /talent)**: POSTs the
