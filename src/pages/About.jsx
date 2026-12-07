@@ -3,6 +3,7 @@ import founderPhoto from '../assets/founder-web.jpg'
 import Arrow from '../components/Arrow'
 import PageHead from '../components/PageHead'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 import './About.css'
 
 const credentials = [
@@ -45,10 +46,7 @@ const milestones = [
 ]
 
 export default function About() {
-  usePageMeta(
-    'About',
-    'Masarat Talent was founded by Abdelmoneim Nooh after his own displacement. Masarat means pathways in Arabic.',
-  )
+  usePageMeta(pageMeta.about)
 
   return (
     <>

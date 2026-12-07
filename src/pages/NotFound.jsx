@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import PageHead from '../components/PageHead'
 import usePageMeta from '../hooks/usePageMeta'
+import { pageMeta } from '../pageMeta'
 
 export default function NotFound() {
-  usePageMeta('Page not found', 'This page does not exist on masaratalent.com.')
+  usePageMeta(pageMeta.notFound)
 
   return (
     <>

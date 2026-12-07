@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { SITE_URL, fullTitle } from '../pageMeta'
 
-const SITE_URL = 'https://masaratalent.com'
-
-// Sets the browser tab title, the page description and the page's own address for search engines.
-export default function usePageMeta(title, description) {
+// Sets the browser tab title, the page description and the page's own address for search
+// engines when the visitor moves between pages. The same values are written into each
+// page's HTML file when the site is built (see vite.config.js).
+export default function usePageMeta(page) {
   const { pathname } = useLocation()
+  const { title, description } = page
 
   useEffect(() => {
-    document.title = title ? `${title} | Masarat Talent` : 'Masarat Talent'
+    document.title = fullTitle(title)
 
     const tag = document.querySelector('meta[name="description"]')
     if (tag && description) tag.setAttribute('content', description)
