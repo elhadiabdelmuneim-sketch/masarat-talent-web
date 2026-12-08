@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/render-pages.jsx --outDir .page-build && node scripts/write-pages.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

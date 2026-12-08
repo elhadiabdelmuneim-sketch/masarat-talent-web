@@ -4,7 +4,7 @@ import { SITE_URL, fullTitle } from '../pageMeta'
 
 // Sets the browser tab title, the page description and the page's own address for search
 // engines when the visitor moves between pages. The same values are written into each
-// page's HTML file when the site is built (see vite.config.js).
+// page's HTML file when the site is built (see scripts/write-pages.mjs).
 export default function usePageMeta(page) {
   const { pathname } = useLocation()
   const { title, description } = page
