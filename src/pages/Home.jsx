@@ -53,7 +53,7 @@ const facts = [
     'Programmes',
     'Selected for the Tony Elumelu Foundation Entrepreneurship Programme 2026. Completed the Online Sprint of AltaLab Fall 2026, the founder programme of AltaIR Capital.',
   ],
-  ['Talent pool', '25+ verified candidates.'],
+  ['Research', '25 professionals surveyed about remote and international work.'],
   ['Technology', 'An AI screening and matching pipeline running on Amazon Web Services.'],
   ['Stage', 'Pre-revenue. Our first employer pilots are open now.'],
 ]

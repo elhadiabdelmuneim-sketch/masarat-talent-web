@@ -38,7 +38,7 @@ const milestones = [
   ['Apr 2026', 'Selected for the Tony Elumelu Foundation Entrepreneurship Programme 2026.'],
   ['Apr 2026', 'AWS AI Practitioner certification completed. Masarat Talent Career Compass built on PartyRock.'],
   ['May 2026', 'AI pipeline live on Amazon Bedrock: screening, matching, outreach drafts and email notifications.'],
-  ['May 2026', '25+ verified candidates in the talent pool.'],
+  ['May 2026', '25 professionals surveyed about remote and international work.'],
   ['Jun 2026', 'TEF business plan and pitch video submitted.'],
   ['Sep 2026', 'Completed the Online Sprint of AltaLab Fall 2026, the founder programme of AltaIR Capital.'],
   ['Nov 2026', 'TEF seed capital received.'],
