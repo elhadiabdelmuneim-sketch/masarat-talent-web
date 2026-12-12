@@ -30,8 +30,8 @@ const steps = [
     text: 'The role, three must-haves, working hours, pay range and start date.',
   },
   {
-    title: 'AI screens and ranks',
-    text: 'Our pipeline screens the talent pool against the role and ranks the closest matches.',
+    title: 'AI-assisted screening',
+    text: 'Our AI pipeline writes a first assessment of each profile. We compare the talent pool with the role and pick the closest matches.',
   },
   {
     title: 'Checks, then a person reviews',
