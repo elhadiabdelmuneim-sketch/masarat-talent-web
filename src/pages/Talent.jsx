@@ -10,7 +10,7 @@ const steps = [
   },
   {
     title: 'We screen your profile',
-    text: 'Our AI pipeline screens it against open roles, and a person reviews the result.',
+    text: 'Our AI pipeline writes a first assessment of your profile, and a person reviews it.',
   },
   {
     title: 'We check when a role fits',
